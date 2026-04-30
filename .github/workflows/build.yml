@@ -1,0 +1,48 @@
+name: Build WifiX Firmware
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+    
+    - name: Install PlatformIO
+      run: pip install platformio
+    
+    - name: Build firmware
+      run: |
+        pio run -e esp01
+        
+    - name: Rename and prepare artifacts
+      run: |
+        cp .pio/build/esp01/firmware.bin WifiXv1.5.4MB.bin
+        cp .pio/build/esp01/spiffs.bin WifiXv1.5.4MB.spiffs.bin
+        
+    - name: Upload 4MB firmware
+      uses: actions/upload-artifact@v3
+      with:
+        name: WifiXv1.5.4MB
+        path: WifiXv1.5.4MB.bin
+        
+    - name: Build for 16MB
+      run: |
+        pio run -e esp01 -t buildfs
+        pio run -e esp01
+        cp .pio/build/esp01/firmware.bin WifiXv1.5.16MB.bin
+        cp .pio/build/esp01/spiffs.bin WifiXv1.5.16MB.spiffs.bin
+        
+    - name: Upload 16MB firmware  
+      uses: actions/upload-artifact@v3
+      with:
+        name: WifiXv1.5.16MB
+        path: WifiXv1.5.16MB.bin

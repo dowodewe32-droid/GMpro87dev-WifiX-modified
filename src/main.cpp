@@ -1,4 +1,6 @@
 #include <Arduino.h>
+
+extern "C" {
 /* =====================
    This software is licensed under the MIT License:
    https://github.com/spacehuhntech/esp8266_deauther
@@ -59,7 +61,7 @@ unsigned long indikator_kedip = 0;
 int indikator_nyala = NYALA;
 int delay_strobe = 100;
         
-void setup() {
+extern "C" void setup() {
   String macc = WiFi.macAddress();
     // for random generator
     EEPROMHelper::begin(EEPROM_SIZE);
@@ -175,7 +177,7 @@ pinMode(D3, INPUT_PULLUP);
 }
 unsigned long kedip = 0;
 int nyala = 0;
-void loop() {
+extern "C" void loop() {
     currentTime = millis();
     
     if(attack.resume() == true){
@@ -324,4 +326,5 @@ void loop() {
     
  
   
+}
 }

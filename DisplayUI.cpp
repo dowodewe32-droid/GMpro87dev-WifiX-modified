@@ -70,7 +70,7 @@ void DisplayUI::setup() {
     setupButtons();
     buttonTime = currentTime;
 
-#ifdef RTC_DS3231
+// #ifdef RTC_DS3231
     bool h12;
     bool PM_time;
     clock.setClockMode(false);
@@ -79,7 +79,7 @@ void DisplayUI::setup() {
 #else // ifdef RTC_DS3231
     clockHour   = random(12);
     clockMinute = random(60);
-#endif // ifdef RTC_DS3231
+// #endif
 
     // ===== MENUS ===== //
 
@@ -778,7 +778,7 @@ void DisplayUI::draw(bool force) {
 
         updatePrefix();
 
-#ifdef RTC_DS3231
+// #ifdef RTC_DS3231
         bool h12;
         bool PM_time;
         clockHour   = clock.getHour(h12, PM_time);
@@ -789,7 +789,7 @@ void DisplayUI::draw(bool force) {
             setTime(clockHour, clockMinute, ++clockSecond);
             clockTime += 1000;
         }
-#endif // ifdef RTC_DS3231
+// #endif
 
         switch (mode) {
             case DISPLAY_MODE::BUTTON_TEST:
@@ -1161,9 +1161,9 @@ void DisplayUI::setTime(int h, int m, int s) {
     clockMinute = m;
     clockSecond = s;
 
-#ifdef RTC_DS3231
+// #ifdef RTC_DS3231
     clock.setHour(clockHour);
     clock.setMinute(clockMinute);
     clock.setSecond(clockSecond);
-#endif // ifdef RTC_DS3231
+// #endif
 }

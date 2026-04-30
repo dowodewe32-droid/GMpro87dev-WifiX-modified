@@ -11,12 +11,20 @@
 
 // Inlcude libraries for Neopixel or LED_MY92xx if used
 #if defined(LED_NEOPIXEL)
-#include "src/Adafruit_NeoPixel-1.7.0/Adafruit_NeoPixel.h"
+// #include "src/Adafruit_NeoPixel.*"
 #elif defined(LED_MY92)
 #include "src/my92xx-3.0.3/my92xx.h"
 #elif defined(LED_DOTSTAR)
-#include "src/Adafruit_DotStar-1.1.4/Adafruit_DotStar.h"
+// #include "src/Adafruit_DotStar.*"
 #endif // if defined(LED_NEOPIXEL)
+
+// Disable NeoPixel and DotStar code
+#ifdef LED_NEOPIXEL
+#undef LED_NEOPIXEL
+#endif
+#ifdef LED_DOTSTAR
+#undef LED_DOTSTAR
+#endif
 
 extern Attack attack;
 extern Scan   scan;

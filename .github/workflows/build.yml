@@ -6,8 +6,16 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-4mb:
+  build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: 4MB
+            spiffs: "3M"
+          - name: 16MB  
+            spiffs: "15M"
+    
     steps:
     - uses: actions/checkout@v3
     
@@ -19,39 +27,11 @@ jobs:
     - name: Install PlatformIO
       run: pip install platformio
     
-    - name: Build firmware 4MB
-      run: |
-        pio run -e esp01
-        
-    - name: Upload 4MB firmware
+    - name: Build firmware
+      run: pio run -e esp01
+    
+    - name: Upload firmware
       uses: actions/upload-artifact@v3
       with:
-        name: WifiXv1.5.4MB
-        path: .pio/build/esp01/firmware.bin
-        
-  build-16mb:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-    
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.x'
-    
-    - name: Install PlatformIO
-      run: pip install platformio
-    
-    - name: Build filesystem 16MB
-      run: |
-        pio run -e esp01 -t buildfs
-        
-    - name: Build firmware 16MB
-      run: |
-        pio run -e esp01
-        
-    - name: Upload 16MB firmware
-      uses: actions/upload-artifact@v3
-      with:
-        name: WifiXv1.5.16MB
+        name: WifiXv1.5.${{ matrix.name }}.bin
         path: .pio/build/esp01/firmware.bin
